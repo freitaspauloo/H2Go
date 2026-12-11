@@ -26,7 +26,7 @@ const instrumentSerif = Instrument_Serif({
 export const metadata: Metadata = {
   title: "H2GO Mobile Wash",
   description:
-    "Mobile washing for homes and businesses across the GTA.",
+    "Mobile washing, restoration and finishing for homes and businesses across Southern Ontario.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
