@@ -19,11 +19,13 @@ import './site.css';
 import './polish.css';
 
 const aboutLinks = [
-  { href: '/about/reviews', label: 'Reviews' },
+  { href: '/about', label: 'About H2GO' },
   { href: '/about/who-we-are', label: 'Who We Are' },
   { href: '/about/our-team', label: 'Our Team' },
+  { href: '/about/reviews', label: 'Reviews' },
   { href: '/about/faqs', label: 'FAQs' },
   { href: '/about/careers', label: 'Careers' },
+  { href: '/contact', label: 'Contact & Areas We Serve' },
 ];
 
 // Per Brief §7: Login and Pay sit as small header/footer links only once each customer journey is demonstrated and accepted.
@@ -54,10 +56,17 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
     setPanel(null);
   };
 
-  const isResidential = path === '/services/residential' || path.startsWith('/services/residential/');
-  const isCommercial = path === '/services/commercial' || path.startsWith('/services/commercial/');
+  const isResidential =
+    path === '/services/residential' ||
+    path.startsWith('/services/residential/') ||
+    path === '/selling-or-moving-in';
+  const isCommercial =
+    path === '/services/commercial' ||
+    path.startsWith('/services/commercial/') ||
+    path === '/emergency';
   const isCare = path === '/care';
-  const isAbout = path.startsWith('/about');
+  const isOurWork = path === '/our-work';
+  const isAbout = path === '/about' || path.startsWith('/about/') || path === '/contact';
 
   useEffect(() => {
     if (!overlay) return;
@@ -144,7 +153,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
         </button>
 
         <Link href="/care" aria-current={isCare ? 'page' : undefined} onClick={closeAll}>Care Club</Link>
-        <Link href="/#stories" onClick={closeAll}>Our Work</Link>
+        <Link href="/our-work" aria-current={isOurWork ? 'page' : undefined} onClick={closeAll}>Our Work</Link>
 
         <div className="nav-menu">
           <button
@@ -323,7 +332,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
                 </div>
                 <div className="mega-emergency">
                   <Clock size={16} aria-hidden="true" />
-                  <span><strong>24/7/365 response</strong> — reach H2GO any time for urgent cleanups:</span>
+                  <Link href="/emergency" onClick={closeAll}><strong>24/7/365 Emergency response</strong></Link>
                   <a href={h2go.phoneHref}><Phone size={14} aria-hidden="true" />{h2go.phone}</a>
                 </div>
               </div>
@@ -344,7 +353,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
                 </Link>
                 <div className="mega-emergency">
                   <Clock size={16} aria-hidden="true" />
-                  <span><strong>24/7/365 response:</strong></span>
+                  <Link href="/emergency" onClick={closeAll}><strong>24/7/365 Emergency:</strong></Link>
                   <a href={h2go.phoneHref}><Phone size={14} aria-hidden="true" />{h2go.phone}</a>
                 </div>
               </div>
@@ -406,7 +415,9 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
         </div>
 
         <Link onClick={closeAll} href="/care" aria-current={isCare ? 'page' : undefined}>Care Club <ArrowUpRight size={18} /></Link>
-        <Link onClick={closeAll} href="/#stories">Our Work <ArrowUpRight size={18} /></Link>
+        <Link onClick={closeAll} href="/our-work" aria-current={isOurWork ? 'page' : undefined}>Our Work <ArrowUpRight size={18} /></Link>
+        <Link onClick={closeAll} href="/services" aria-current={path === '/services' ? 'page' : undefined}>All Services (A–Z) <ArrowUpRight size={18} /></Link>
+        <Link onClick={closeAll} href="/emergency" aria-current={path === '/emergency' ? 'page' : undefined}>Emergency (24/7/365) <ArrowUpRight size={18} /></Link>
 
         <p className="d-mobile-label">About</p>
         {aboutLinks.map(item => (
@@ -444,11 +455,17 @@ export function SiteFooter() {
         <Link href="/services/residential">Residential</Link>
         <Link href="/services/commercial">Commercial</Link>
         <Link href="/care">Care Club</Link>
+        <Link href="/services">All Services (A–Z)</Link>
         <Link href="/services/residential/driveway-patio-cleaning">Driveway &amp; Patio Washing</Link>
       </nav>
       <nav aria-label="About">
-        <p className="footer-title">About</p>
-        {aboutLinks.map(item => <Link key={item.href} href={item.href}>{item.label}</Link>)}
+        <p className="footer-title">Company</p>
+        <Link href="/about">About H2GO</Link>
+        <Link href="/our-work">Our Work</Link>
+        <Link href="/about/reviews">Reviews</Link>
+        <Link href="/about/our-team">Our Team</Link>
+        <Link href="/about/faqs">FAQs</Link>
+        <Link href="/about/careers">Careers</Link>
       </nav>
       <nav aria-label="Customers">
         <p className="footer-title">Customers</p>
@@ -456,12 +473,16 @@ export function SiteFooter() {
           <a id="login" href="#login">Customer login</a>
           <a id="pay" href="#pay">Pay an invoice</a>
         </>}
-        <AssessButton className="footer-assess" context={{ source: 'Footer — Existing customer request' }}>Existing customer? Request more work</AssessButton>
+        <Link href="/contact#existing-customer">Existing customer? Request more work</Link>
+        <Link href="/selling-or-moving-in">For realtors &amp; referrals</Link>
+        <Link href="/emergency">Emergency (24/7/365)</Link>
         <Link href="/ads">A.D.S. Customers</Link>
         <AssessButton className="footer-assess">Request a FREE Assessment</AssessButton>
       </nav>
       <div>
         <p className="footer-title">Contact</p>
+        <Link href="/contact">Contact H2GO</Link>
+        <Link href="/contact#areas-we-serve">Areas We Serve</Link>
         <a href={h2go.phoneHref}>{h2go.phone}</a>
         <a href={`mailto:${h2go.email}`}>{h2go.email}</a>
         <span>{h2go.address.split(', ')[0]}<br />{h2go.address.split(', ').slice(1).join(', ')}</span>
@@ -751,18 +772,91 @@ export function AdsCustomersPage() {
   </main></DirectionShell>;
 }
 
-const aboutPages: Record<string, { title: string; text: string }> = {
-  reviews: { title: 'Reviews', text: 'Placeholder. Customer reviews will go here once H2GO sends them.' },
-  'who-we-are': { title: 'Who We Are', text: 'Placeholder. The company story will go here once H2GO sends it.' },
-  'our-team': { title: 'Our Team', text: 'Placeholder. Team details will go here once H2GO sends them.' },
-  faqs: { title: 'FAQs', text: 'Placeholder. Approved answers will go here once H2GO sends them.' },
-  careers: { title: 'Careers', text: 'Placeholder. Open roles will go here once H2GO sends them.' },
+const aboutPages: Record<string, { title: string; lead: string; bullets: string[] }> = {
+  reviews: {
+    title: 'Customer Reviews',
+    lead: 'Homeowners, property managers, golf clubs and fleet operators across Southern Ontario rely on H2GO for wash-to-finish exterior care.',
+    bullets: [
+      'Real, un-gated customer feedback across Residential and Commercial projects.',
+      'Documented work and photo records so you always know what was completed.',
+      'See our featured project work on the Our Work page.',
+    ],
+  },
+  'who-we-are': {
+    title: 'Who We Are',
+    lead: 'H2GO Mobile Wash was built around a straightforward promise: one call does it all — from hot-water washing through restoration, sanding, sealing, staining and ongoing care.',
+    bullets: [
+      'Based in Grimsby, serving Residential core communities across Niagara, Hamilton, Burlington, Oakville and Brantford.',
+      'Commercial mobile crews serving Southern Ontario into Toronto and Waterloo Region.',
+      'Proprietary 10 GPM hot-water and steam wash systems paired with eco-friendly biodegradable products.',
+    ],
+  },
+  'our-team': {
+    title: 'Our Team & H2GO Academy',
+    lead: 'Consistent exterior results come from people who care about the details and know how every surface responds before the wash starts.',
+    bullets: [
+      'A retained core team committed to dependable scheduling and workmanship.',
+      'Ongoing technician development through the H2GO Academy (actively being built alongside our field operations).',
+      'Practical assessment and scope-specific authorization before a technician takes on a given scope.',
+    ],
+  },
+  faqs: {
+    title: 'Frequently Asked Questions',
+    lead: 'Straight answers about assessments, 24/7/365 response, service coverage and H2GO Care Club.',
+    bullets: [
+      'How do assessments work? Every new project starts with a free home or commercial site assessment — no obligation, and optional photos can be shared up front.',
+      'What does 24/7/365 response mean? You can reach H2GO any time, day or night. We receive your request, assess the need and plan the response.',
+      'Do I have to join a plan? Never. Customers can stay one-time or join Home Care Club / Commercial Care with no automatic enrolment.',
+    ],
+  },
+  careers: {
+    title: 'Careers at H2GO',
+    lead: 'Join a hands-on Southern Ontario team that takes pride in transforming properties with modern mobile wash equipment.',
+    bullets: [
+      'Field technician roles working across residential, commercial, industrial and fleet sites.',
+      'Structured practical skill building and scope-specific authorization through the H2GO Academy.',
+      'Interested in joining the crew? Call 1.888.990.4246 or email info@h2gomobilewash.com.',
+    ],
+  },
 };
 
 export function AboutPage({ slug }: { slug: string }) {
   const page = aboutPages[slug];
   if (!page) return null;
-  return <DirectionShell assessmentContext={{ source: `About — ${page.title}` }}><main id="main-content"><section className="d-wrap d-section about-placeholder"><Eyebrow>About</Eyebrow><h1>{page.title}</h1><p>{page.text}</p></section></main></DirectionShell>;
+  return (
+    <DirectionShell assessmentContext={{ source: `About — ${page.title}` }}>
+      <main id="main-content">
+        <nav className="d-wrap breadcrumbs" aria-label="Breadcrumb">
+          <Link href="/">Home</Link>
+          <span aria-hidden="true">/</span>
+          <Link href="/about">About</Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{page.title}</span>
+        </nav>
+        <section className="d-wrap d-section about-placeholder">
+          <Eyebrow>About H2GO</Eyebrow>
+          <h1>{page.title}</h1>
+          <p className="page-lead">{page.lead}</p>
+          <ul className="detail-points">
+            {page.bullets.map(item => (
+              <li key={item}>
+                <Check size={16} />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="detail-cta-row">
+            <AssessButton className="d-button" context={{ source: `About — ${page.title}` }}>
+              Request a FREE Assessment <ArrowUpRight size={18} />
+            </AssessButton>
+            <Link className="inline-link" href="/about">
+              Back to About H2GO <ArrowRight size={16} />
+            </Link>
+          </div>
+        </section>
+      </main>
+    </DirectionShell>
+  );
 }
 
 export function ContactSection() {

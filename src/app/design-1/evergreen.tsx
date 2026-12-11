@@ -179,7 +179,7 @@ export function Evergreen() {
           <ClipReveal className="relative aspect-[16/10] overflow-hidden rounded-[24px]"><Image src="/h2go/mike-holmes-talking.png" alt="Mike Holmes with the H2GO team" fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" /></ClipReveal>
           <div>
             <Reveal><div className="flex gap-1">{Array.from({ length: 5 }).map((_, i) => (<Star key={i} className="h-4 w-4 fill-ev-accent text-ev-accent" />))}</div></Reveal>
-            <Reveal delay={0.08}><blockquote className="mt-5 font-display text-[26px] font-medium leading-[1.25] tracking-[-0.02em] sm:text-[34px]">"{testimonial.quote}"</blockquote></Reveal>
+            <Reveal delay={0.08}><blockquote className="mt-5 font-display text-[26px] font-medium leading-[1.25] tracking-[-0.02em] sm:text-[34px]">&ldquo;{testimonial.quote}&rdquo;</blockquote></Reveal>
             <Reveal delay={0.16}><div className="mt-6 flex items-center gap-3"><div className="relative h-11 w-11 overflow-hidden rounded-full"><Image src={testimonial.avatar} alt={testimonial.name} fill sizes="44px" className="object-cover object-left" /></div><div><p className="text-[14px] font-semibold">{testimonial.name}</p><p className="text-[12px] text-ev-muted">{testimonial.role}</p></div></div></Reveal>
           </div>
         </div>
