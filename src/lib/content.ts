@@ -7,7 +7,7 @@ export const h2go = {
   address: "16 Kemp Road West, Grimsby, ON L3M 4E7",
   tagline: "The power washing solution.",
   description:
-    "Mobile hot-water and steam power washing for residential, commercial and industrial properties across Ontario. Available 24/7/365, using only eco-friendly detergents.",
+    "Mobile hot-water and steam power washing for residential, commercial and industrial properties across Southern Ontario. 24/7/365 response, using eco-friendly, biodegradable detergents.",
 };
 
 export type Service = {
@@ -22,7 +22,7 @@ export const services: Service[] = [
     title: "Residential",
     tag: "Homes & outdoor spaces",
     blurb:
-      "House exteriors, driveways, decks, patios, fences, interlock, pools and windows. One detailed visit, no ladders for you.",
+      "House exteriors, driveways, decks, patios, pool decks, fences, interlock and windows. One detailed visit, no ladders for you.",
     image: "/h2go/house.jpg",
   },
   {
@@ -54,8 +54,8 @@ export const detailServices = [
 ];
 
 export const stats = [
-  { value: 24, suffix: "/7", label: "Always on", detail: "Emergency clean-up and scheduled service, 365 days a year." },
-  { value: 5000, suffix: "+", label: "Properties served", detail: "Homes, high-rises, fleets and facilities across Ontario." },
+  { value: 24, suffix: "/7", label: "24/7/365 response", detail: "Reach H2GO any time — we receive your request and plan the response." },
+  { value: 5000, suffix: "+", label: "Properties served", detail: "Homes, high-rises, fleets and facilities across Southern Ontario." },
   { value: 98, suffix: "%", label: "On-time arrival", detail: "Scheduled appointments met, tracked job by job." },
   { value: 12, suffix: "+", label: "Years of service", detail: "Hot water, steam and eco-friendly detergents since day one." },
 ];
@@ -110,15 +110,15 @@ export const videos = {
 
 export const faqs = [
   {
-    q: "What is the HomeCare Club?",
-    a: "Ontario's first exterior maintenance membership. Seasonal washes, priority scheduling and member pricing—set it once and your property stays spotless all year.",
+    q: "What is the Home Care Club?",
+    a: "Ongoing exterior care for your home with no membership fee: an annual no-pressure check-in, priority seasonal scheduling planned early, proactive reminders and coordinated services.",
   },
   {
-    q: "Do you really operate 24/7?",
-    a: "Yes. Our mobile wash units run 24/7/365 for scheduled work, recurring contracts and emergency clean-ups such as spills and graffiti.",
+    q: "How does 24/7/365 response work?",
+    a: "You can reach H2GO any time, day or night. We receive your request, assess the situation and plan the response for scheduled work, recurring visits or urgent cleanups.",
   },
   {
     q: "Are your products safe for plants and pets?",
-    a: "We use only high-quality, eco-friendly, biodegradable detergents and rinse landscaping before and after every wash.",
+    a: "We use eco-friendly, biodegradable cleaning products matched to the surface and rinse landscaping before and after every wash.",
   },
 ];
